@@ -1,0 +1,41 @@
+# Local / on-premise:   docker compose up -d --build              -> UI http://localhost:8501, API http://localhost:8000
+# Public, with HTTPS:   docker compose --profile https up -d --build
+#                       needs DOMAIN in .env and two DNS records: DOMAIN and api.DOMAIN -> this server
+#
+# First admin (once):   docker compose exec api docextract-admin create-user you@client.com --role admin
+services:
+  api:
+    build: .
+    env_file: .env            # ANTHROPIC_API_KEY, DOCEXTRACT_JWT_SECRET, ...
+    volumes: [docdata:/data]  # files + SQLite database: back this volume up
+    ports: ["127.0.0.1:8000:8000"]   # this machine only; the internet goes through Caddy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "src/docextract/ui.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      DOCEXTRACT_API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+    restart: unless-stopped
+
+  caddy:                      # automatic HTTPS certificates (Let's Encrypt), only with --profile https
+    image: caddy:2
+    profiles: [https]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}   # from .env; localhost = self-signed test certificate
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api, ui]
+    restart: unless-stopped
+
+volumes:
+  docdata:
+  caddy_data:

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+
+# Datasets and outputs are large / may be licensed: keep them out of git
+**/data/raw/
+**/data/outputs/
+**/data/eval/
+data/app/
+*.db
