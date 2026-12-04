@@ -155,7 +155,8 @@ Files: `auth.py`, `admin.py`, `store.py` (tables users, api_keys, audit_log), `C
 
 ### M7: Production and portfolio 🟡
 - [x] Docker image and docker-compose, built and tested locally, including HTTPS through Caddy.
-- [ ] Deploy a public demo (free tier: Render) with a URL.
+- [ ] Deploy a public demo (free tier: Render) with a URL. Code ready (`render.yaml`, `docextract-serve`, start-up accounts and samples); waiting for the Render account and the first deploy.
+- [ ] Why does the free demo recreate accounts and samples at every start, and why must the demo account never be an admin?
 - [x] English README: problem, architecture, **eval results table**, cost per document, known limitations.
 - [ ] 2-minute Loom video: upload an invoice → result → a flagged case → reviewer fixes it.
 - [ ] Case study, in this form: *"Extracts invoices at X% field accuracy, $Y per document, flags Z% for human review. Same pipeline handles insurance estimates and purchase orders; a new document type takes about a day including its eval set."*

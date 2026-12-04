@@ -2,6 +2,22 @@
 
 What changed, and why. Numbers come from [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
+## 0.4.0 — 2026-12-04 · Free public demo (Render)
+
+**Added**
+- `render.yaml` Blueprint: one free Render web service, built from the same Dockerfile.
+- `docextract-serve`: runs the API (127.0.0.1 only) and the review UI (public, `$PORT`) in one container; if either process stops, the container exits so the host restarts it.
+- `bootstrap.py`: at start-up, creates the admin and a shared demo account from env vars and loads the three sample documents with saved results ($0). Needed because the free plan wipes the disk on restart. Every step is off unless its variables are set; the demo account cannot be an admin.
+- Login page shows the demo account and a warning not to upload confidential documents (public demo only).
+- 4 tests (`tests/test_bootstrap.py`); 50 tests in total.
+
+**Fixed**
+- The review UI imports `httpx`, which was only a development dependency: the UI container could crash at start. It is now a runtime dependency. Found by running the image in single-container mode.
+
+**Changed**
+- The Dockerfile copies `data/samples` into the image and no longer declares `VOLUME` (Compose still mounts the volume at `/data`).
+- Saved sample results were filled with `null` for the fields added in schema v2, instead of paying to re-run them.
+
 ## 0.3.0 — 2026-12-04 · Login, roles, packaging for clients
 
 **Added**

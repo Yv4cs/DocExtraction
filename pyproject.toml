@@ -1,12 +1,13 @@
 [project]
 name = "docextract"
-version = "0.1.0"
-description = "Extract structured data from invoices and receipts with Claude"
+version = "0.4.0"
+description = "Extract validated data from invoices, insurance estimates and purchase orders with Claude"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "anthropic",
     "fastapi>=0.165.1",
+    "httpx>=0.29.0",
     "pillow>=13.0.0",
     "pwdlib[argon2]>=0.4.2",
     "pydantic>=2",
@@ -21,6 +22,7 @@ dependencies = [
 [project.scripts]
 docextract = "docextract.cli:main"
 docextract-admin = "docextract.admin:main"
+docextract-serve = "docextract.serve:main"
 
 [build-system]
 requires = ["hatchling"]

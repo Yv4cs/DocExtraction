@@ -1,4 +1,5 @@
-# One image, two processes (API and review UI), chosen by the command in docker-compose.yml.
+# One image. docker-compose.yml runs it as two containers (API, review UI);
+# render.yaml runs both in one container with `docextract-serve`.
 FROM python:3.12-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
@@ -10,10 +11,11 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev
+# Sample documents with saved results, loaded only when DOCEXTRACT_SEED_SAMPLES=1 (public demo).
+COPY data/samples ./data/samples
 
-# Uploaded files and the SQLite database live on a volume, not in the image.
+# Uploaded files and the SQLite database live in /data: docker-compose.yml mounts a volume there.
 ENV DOCEXTRACT_DATA_DIR=/data
-VOLUME /data
 RUN useradd --create-home app && mkdir -p /data && chown app /data
 USER app
 

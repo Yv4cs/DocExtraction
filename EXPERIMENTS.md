@@ -159,3 +159,9 @@ Configuration: Opus 5.5, validator v3, schema v3, self-correction on. Cost: $2.1
 - Review UI driven headlessly (Streamlit AppTest): login, approve, admin pages, audit log, viewer restrictions.
 - Docker image built; `docker compose up` serves API and UI; `--profile https` served both over HTTPS on localhost with HSTS and HTTP→HTTPS redirect.
 - 46 offline tests pass (validator, scorer, API, authentication).
+
+## 2026-12-04: Single-container demo image (Render free plan), $0
+
+- Image run as Render will run it (`docextract-serve`, `PORT=10000`, fake API key): UI health `ok`, demo login through the real UI (Streamlit AppTest inside the container), 3 sample documents listed, `receipt_bad_total` flagged by the current validator.
+- Memory: 160–190 MB for API + UI (free plan limit: 512 MB). Stop on SIGTERM: 0.5 s, exit code 0.
+- **Bug found:** `ui.py` imports `httpx`, which only the dev environment had; the Anthropic SDK now uses `httpx2`. Unit tests could not catch it because they run with dev dependencies. Lesson: test the built image, not just the code.
