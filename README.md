@@ -2,6 +2,8 @@
 
 Upload a PDF or a photo of a business document. Get back clean, structured data that has been **checked by business rules** and is ready for your accounting system or spreadsheet. Only the documents that look wrong go to a person.
 
+**Live demo:** https://docextract-demo.onrender.com · log in as `demo@example.com` / `try-the-demo-2026` (free hosting: the first visit after a quiet period takes about a minute to wake up).
+
 | On 63 held-out test documents | Result |
 |---|---|
 | Documents extracted fully correct | **95.2%** |
