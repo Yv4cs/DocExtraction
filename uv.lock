@@ -421,11 +421,12 @@ wheels = [
 
 [[package]]
 name = "docextract"
-version = "0.1.0"
+version = "0.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "pillow" },
     { name = "pwdlib", extra = ["argon2"] },
     { name = "pydantic" },
@@ -449,6 +450,7 @@ dev = [
 requires-dist = [
     { name = "anthropic" },
     { name = "fastapi", specifier = ">=0.165.1" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pwdlib", extras = ["argon2"], specifier = ">=0.4.2" },
     { name = "pydantic", specifier = ">=2" },

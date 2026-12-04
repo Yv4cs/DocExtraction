@@ -1,0 +1,38 @@
+# Public demo on Render's free plan (Blueprint). In the Render dashboard:
+#   New > Blueprint > pick this repository > fill the values marked "sync: false" > Apply.
+#
+# Free plan facts: the service sleeps after 15 minutes without visitors (the next visit waits
+# about a minute) and the disk is wiped on every restart. bootstrap.py therefore recreates the
+# accounts and the three sample documents at each start. For a client, use docker-compose.yml.
+services:
+  - type: web
+    name: docextract-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerCommand: docextract-serve        # API (internal) + review UI (public) in one container
+    healthCheckPath: /_stcore/health       # Streamlit's health endpoint
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false                        # asked for once in the dashboard, never stored in git
+      - key: DOCEXTRACT_JWT_SECRET
+        generateValue: true                # random 256-bit value made by Render
+      - key: DOCEXTRACT_ADMIN_EMAIL
+        sync: false
+      - key: DOCEXTRACT_ADMIN_PASSWORD
+        sync: false                        # 12+ characters
+      - key: DOCEXTRACT_DEMO_EMAIL
+        value: demo@example.com
+      - key: DOCEXTRACT_DEMO_PASSWORD
+        value: try-the-demo-2026           # public on purpose: shown on the login page
+      - key: DOCEXTRACT_DEMO_ROLE
+        value: reviewer                    # may upload and approve; viewer = read-only, $0
+      - key: DOCEXTRACT_SEED_SAMPLES
+        value: "1"
+      - key: DOCEXTRACT_DAILY_BUDGET_USD
+        value: "0.25"                      # about 6 documents a day, then uploads get a polite 429
+      - key: DOCEXTRACT_MODEL
+        value: claude-opus-5-5
+      - key: DOCEXTRACT_SELF_CORRECT
+        value: "1"

@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, ValidationError
 
-from . import auth
+from . import auth, bootstrap
 from .auth import Principal
 from .doctypes import DOC_TYPES, get_doc_type
 from .extractor import IMAGE_TYPES, classify, correct, extract
@@ -44,8 +44,9 @@ MAX_UPLOAD_MB = 20
 ALLOWED_TYPES = {"application/pdf", *IMAGE_TYPES}
 
 store = Store(DATA_DIR / "documents.db")
+bootstrap.run(store, DATA_DIR)  # accounts and samples from env vars (hosted demo); no-op otherwise
 client = anthropic.Anthropic(timeout=180, max_retries=3)  # retries 429/5xx with exponential backoff
-app = FastAPI(title="docextract", version="0.3.0",
+app = FastAPI(title="docextract", version="0.4.0",
               description="Invoices, insurance estimates and purchase orders -> validated JSON.")
 
 get_principal = auth.get_principal_factory(lambda: store)

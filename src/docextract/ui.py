@@ -30,6 +30,12 @@ st.set_page_config(page_title="Document review", layout="wide")
 
 def login_screen() -> None:
     st.title("Document review")
+    demo_email, demo_password = os.getenv("DOCEXTRACT_DEMO_EMAIL"), os.getenv("DOCEXTRACT_DEMO_PASSWORD")
+    if demo_email and demo_password:  # set only on the public demo (render.yaml), never at a client
+        st.info(f"**Public demo.** Log in as `{demo_email}` with password `{demo_password}`.  \n"
+                "Three sample documents are already processed. Do not upload confidential documents: "
+                "every visitor sees every upload, and all data is deleted when the server restarts. "
+                "Uploads are limited to a small daily budget.")
     with st.form("login"):
         email = st.text_input("Email")
         password = st.text_input("Password", type="password")

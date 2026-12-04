@@ -360,6 +360,14 @@ docker compose up -d --build
 docker compose exec api docextract-admin create-user you@example.com --role admin
 ```
 
+**Public demo on Render's free plan** (one container: review UI public, API internal):
+
+1. Push this repository to GitHub, then in [Render](https://render.com): **New → Blueprint →** pick the repository. Render reads [`render.yaml`](render.yaml).
+2. Fill the three secret values it asks for: `ANTHROPIC_API_KEY`, `DOCEXTRACT_ADMIN_EMAIL`, `DOCEXTRACT_ADMIN_PASSWORD` (12+ characters). **Apply.**
+3. After the build (5–10 minutes) the UI is at `https://<service-name>.onrender.com`. The login page shows the shared demo account; three sample documents are already processed ($0).
+
+Free-plan trade-offs: the service sleeps after 15 minutes without visitors (the next visit waits about a minute), and **every restart wipes the data**, so accounts and samples are recreated from settings at start-up ([`bootstrap.py`](src/docextract/bootstrap.py)). Uploads stop for the day at `DOCEXTRACT_DAILY_BUDGET_USD` (0.25 in `render.yaml`, about 6 documents). This is a demo setup; a client install uses Docker Compose with a persistent volume.
+
 **Without Docker** (Python 3.11+, [uv](https://docs.astral.sh/uv/)):
 
 ```bash
@@ -405,6 +413,9 @@ uv run python scripts/eval_classifier.py                            # document-t
 | `DOCEXTRACT_SELF_CORRECT` | `1` | Re-read flagged documents once |
 | `DOMAIN` | `localhost` | Public domain for HTTPS (`--profile https`) |
 | `DOCEXTRACT_DATA_DIR` | `data/app` (`/data` in Docker) | Where files and the database are stored |
+| `DOCEXTRACT_ADMIN_EMAIL`, `DOCEXTRACT_ADMIN_PASSWORD` | (not set) | Create this admin at start-up if missing. For hosts without a shell; never resets an existing password. |
+| `DOCEXTRACT_DEMO_EMAIL`, `DOCEXTRACT_DEMO_PASSWORD`, `DOCEXTRACT_DEMO_ROLE` | (not set), `reviewer` | Shared demo account, **shown on the login page**. Public demo only. Cannot be admin. |
+| `DOCEXTRACT_SEED_SAMPLES` | `0` | `1` = load the sample documents with saved results into an empty database |
 
 ---
 
@@ -474,6 +485,8 @@ src/docextract/
   api.py          FastAPI service: login, upload, status, review, users, API keys, audit, CSV export
   auth.py         passwords (Argon2id), sessions (JWT), API keys, roles, account lockout
   admin.py        docextract-admin command: first admin, unlock, reset password
+  bootstrap.py    start-up accounts and sample documents from env vars (hosted demo)
+  serve.py        docextract-serve: API + UI in one container (Render free plan)
   store.py        SQLite storage: documents, users, api_keys, audit_log
   ui.py           Streamlit review screen: login, review queue, admin pages
   scoring.py      eval scorer: fields, line items, review routing
@@ -490,6 +503,8 @@ EXPERIMENTS.md          every experiment: change, data, result, decision
 ROADMAP.md              milestones, learning checklist, self-check questions
 ARCHITECTURE.md         one document traced through the code, step by step
 CHANGELOG.md            what changed, version by version
+render.yaml             public demo on Render's free plan (Blueprint)
+docker-compose.yml      client install: API, UI, optional Caddy for HTTPS
 ```
 
 Built with Python, Claude (Anthropic API), Pydantic, FastAPI, SQLite, Streamlit, Docker and Caddy.

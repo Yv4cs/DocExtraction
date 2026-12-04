@@ -13,6 +13,7 @@
 │     ├─ daily budget reached? → 429
 │     └─ save file, insert row (status = queued), return 202 + job id; work continues in the background
 │  cli.py                         → one file, prints JSON (no login: local use)
+│  (start-up) bootstrap.py        → accounts + sample documents from env vars (public demo only)
 │  scripts/run_batch.py           → whole folder via the Message Batches API (−50%)
 ▼
 3. CLASSIFY  (extractor.classify, only if no doc_type was given)
