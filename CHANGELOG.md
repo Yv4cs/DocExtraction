@@ -4,6 +4,8 @@ What changed, and why. Numbers come from [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
 ## 0.4.0 — 2026-12-04 · Free public demo (Render)
 
+Live at https://docextract-demo.onrender.com.
+
 **Added**
 - `render.yaml` Blueprint: one free Render web service, built from the same Dockerfile.
 - `docextract-serve`: runs the API (127.0.0.1 only) and the review UI (public, `$PORT`) in one container; if either process stops, the container exits so the host restarts it.

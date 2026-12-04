@@ -155,7 +155,7 @@ Files: `auth.py`, `admin.py`, `store.py` (tables users, api_keys, audit_log), `C
 
 ### M7: Production and portfolio 🟡
 - [x] Docker image and docker-compose, built and tested locally, including HTTPS through Caddy.
-- [ ] Deploy a public demo (free tier: Render) with a URL. Code ready (`render.yaml`, `docextract-serve`, start-up accounts and samples); waiting for the Render account and the first deploy.
+- [x] Deploy a public demo (free tier: Render): https://docextract-demo.onrender.com (`render.yaml`, `docextract-serve`, start-up accounts and samples).
 - [ ] Why does the free demo recreate accounts and samples at every start, and why must the demo account never be an admin?
 - [x] English README: problem, architecture, **eval results table**, cost per document, known limitations.
 - [ ] 2-minute Loom video: upload an invoice → result → a flagged case → reviewer fixes it.
@@ -163,5 +163,5 @@ Files: `auth.py`, `admin.py`, `store.py` (tables users, api_keys, audit_log), `C
 
 ## Definition of done for P1
 - [x] Real eval numbers on 100+ documents (183; test set 95.2% fully correct).
-- [ ] Deployed; other people can try it at a URL.
+- [x] Deployed; other people can try it at a URL: https://docextract-demo.onrender.com
 - [ ] The owner can explain every line of code and every design decision in a client interview.
