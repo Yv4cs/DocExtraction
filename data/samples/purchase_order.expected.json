@@ -1,0 +1,14 @@
+{
+  "schema": "purchase_order",
+  "expect_warnings": false,
+  "po_number": "PO-77812",
+  "buyer_name": "Lotus Accounting Services",
+  "supplier_name": "Acme Office Supplies Ltd",
+  "order_date": "2026-11-20",
+  "delivery_date": "2026-12-01",
+  "subtotal": 446.0,
+  "shipping": 15.0,
+  "tax_amount": 44.6,
+  "total": 505.6,
+  "line_items": 2
+}

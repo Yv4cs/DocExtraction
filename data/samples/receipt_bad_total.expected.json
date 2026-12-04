@@ -1,0 +1,12 @@
+{
+  "schema": "invoice",
+  "expect_warnings": true,
+  "why": "Printed total 11.73 but subtotal 9.75 + VAT 0.98 = 10.73 (vendor error planted on purpose).",
+  "vendor_name": "Saigon Coffee House",
+  "invoice_number": "R-88213",
+  "invoice_date": "2026-11-28",
+  "subtotal": 9.75,
+  "tax_amount": 0.98,
+  "total": 11.73,
+  "line_items": 2
+}

@@ -1,0 +1,25 @@
+# HTTPS front door. Caddy gets and renews the certificates by itself.
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		-Server
+	}
+}
+
+# Review screen for people
+{$DOMAIN} {
+	import security_headers
+	reverse_proxy ui:8501
+}
+
+# API for machines (n8n, the accounting system) and the interactive docs at /docs
+api.{$DOMAIN} {
+	import security_headers
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy api:8000
+}

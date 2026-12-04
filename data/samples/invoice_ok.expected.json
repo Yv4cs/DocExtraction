@@ -1,0 +1,13 @@
+{
+  "schema": "invoice",
+  "expect_warnings": false,
+  "vendor_name": "Acme Office Supplies Ltd",
+  "invoice_number": "INV-2026-0142",
+  "invoice_date": "2026-11-15",
+  "due_date": "2026-12-15",
+  "currency": "USD",
+  "subtotal": 260.5,
+  "tax_amount": 26.05,
+  "total": 286.55,
+  "line_items": 3
+}
