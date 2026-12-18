@@ -149,7 +149,7 @@ Configuration: Opus 5.5, validator v3, schema v3, self-correction on. Cost: $2.1
 - `cord_test_0017`: discount returned as null; the label says 0. Same meaning, still scored as wrong. The null-vs-0 convention should be settled in a later version, and validated on dev, never on test.
 - `sroie_test_0037`: store name shortened.
 
-**Test lower than dev (95.2% vs 98.3%)** is expected: every choice was made while looking at dev. The portfolio uses the test number.
+**Test lower than dev (95.2% vs 98.3%)** is expected: every choice was made while looking at dev. The test number is the one reported.
 
 **Total API spend for Phases 4–5:** about $3.85.
 

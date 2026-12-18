@@ -502,7 +502,6 @@ scripts/
   build_eval_public.py  converts public datasets to the eval format
 tests/                  validator, scorer, API and auth tests (offline, no API calls)
 EXPERIMENTS.md          every experiment: change, data, result, decision
-ROADMAP.md              milestones, learning checklist, self-check questions
 ARCHITECTURE.md         one document traced through the code, step by step
 CHANGELOG.md            what changed, version by version
 render.yaml             public demo on Render's free plan (Blueprint)
